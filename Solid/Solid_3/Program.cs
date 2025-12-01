@@ -1,24 +1,33 @@
 ﻿using System;
 // Порушення принципу Liskov Substitution Principle (LSP)
-class Rectangle
+
+public interface IShape
+{
+    int GetArea();
+}
+class Rectangle: IShape
 {
     public int Width { get; set; }
     public int Height { get; set; }
-    public int GetRectangleArea()
+    public int GetArea()
     {
         return Width * Height;
     }
 }
 
-class Square 
+class Square : IShape
 {
-public int Side { get; set; }
-    
-    public int GetArea()
-    {
-        return Side * Side;
-    }
-
+    private int side;
+    public int Side { 
+        get{return side;}
+        set{side = value;}
+        }
+        
+        public int GetArea()
+        {
+            return Side * Side;
+        }
+}
     class Program
     {
         static void Main(string[] args)
@@ -36,4 +45,3 @@ public int Side { get; set; }
             Console.ReadKey();
         }
     }
-}
